@@ -30,9 +30,7 @@ Prérequis : Android Studio (ou SDK Android + JDK 17), Android API 34.
 
 1. Ouvrir le dossier `wifi-libre/` dans Android Studio.
 2. Laisser la synchronisation Gradle se terminer.
-3. Lancer sur un téléphone Android (ou `./gradlew assembleDebug` une fois le wrapper généré).
-
-> Le wrapper Gradle (`gradlew`) n'est pas encore présent dans le dépôt : `gradle wrapper --gradle-version 8.14.3` dans `wifi-libre/` le génère.
+3. Lancer sur un téléphone Android, ou en ligne de commande : `./gradlew assembleDebug` (APK dans `app/build/outputs/apk/debug/`).
 
 ## Structure
 
