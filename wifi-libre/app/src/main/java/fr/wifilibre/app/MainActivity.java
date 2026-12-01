@@ -162,7 +162,13 @@ public class MainActivity extends Activity implements WifiAdapter.Listener {
         }
 
         txtStatus.setText(R.string.status_scanning);
-        boolean started = wifiManager.startScan();
+        boolean started;
+        try {
+            started = wifiManager.startScan();
+        } catch (SecurityException e) {
+            txtStatus.setText(R.string.status_permission);
+            return;
+        }
         readScanResults();
         refresh();
         if (!started) {
