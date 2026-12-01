@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mon Wi-Fi</string>
+    <string name="summary_connected">%1$d appareil(s) connecté(s)</string>
+    <string name="summary_blocked">%1$d bloqué(s)</string>
+    <string name="summary_demo">Mode démonstration : routeur non configuré</string>
+    <string name="status_online">En ligne</string>
+    <string name="status_blocked">Bloqué</string>
+    <string name="device_details">IP %1$s · MAC %2$s</string>
+    <string name="device_unknown">Appareil sans nom</string>
+    <string name="action_block">Bloquer</string>
+    <string name="action_unblock">Débloquer</string>
+    <string name="block_title">Bloquer %s ?</string>
+    <string name="block_message">Cet appareil perdra l\'accès à Internet via ton Wi-Fi jusqu\'à ce que tu le débloques.</string>
+    <string name="rename_title">Surnom de l\'appareil</string>
+    <string name="rename_hint">Ex. Téléphone de Paul</string>
+    <string name="btn_confirm">Confirmer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_rename">Renommer</string>
+    <string name="btn_refresh">Actualiser</string>
+    <string name="error_router">Impossible de joindre le routeur.</string>
+</resources>
