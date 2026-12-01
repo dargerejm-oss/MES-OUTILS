@@ -1,17 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WiFi Libre</string>
-    <string name="btn_scan">Scanner les Wi-Fi ouverts</string>
+    <string name="tab_scan">Scanner</string>
+    <string name="tab_favorites">Favoris</string>
+    <string name="tab_history">Historique</string>
     <string name="status_idle">Appuie sur « Scanner » pour trouver les réseaux ouverts autour de toi.</string>
     <string name="status_permission">La permission de localisation est nécessaire pour lire les réseaux Wi-Fi.</string>
     <string name="status_wifi_off">Active le Wi-Fi pour scanner.</string>
     <string name="status_scanning">Recherche en cours…</string>
     <string name="status_throttled">Android limite les scans : affichage des derniers résultats.</string>
     <string name="status_found">%d réseau(x) ouvert(s) trouvé(s)</string>
-    <string name="status_none">Aucun réseau ouvert trouvé.</string>
     <string name="status_connecting">Connexion à %s…</string>
     <string name="status_connected">Connecté à %s (si un portail captif apparaît, ouvre le navigateur pour valider)</string>
     <string name="status_failed">Connexion impossible ou refusée.</string>
+    <string name="status_fav_empty">Aucun favori. Touche ☆ sur un réseau pour l\'ajouter.</string>
+    <string name="status_fav_count">%d favori(s)</string>
+    <string name="status_hist_empty">Aucune connexion pour l\'instant.</string>
+    <string name="status_hist_count">%d tentative(s)</string>
+    <string name="detail_favorite">Réseau en favori</string>
+    <string name="detail_history">%1$s · %2$s</string>
+    <string name="hist_ok">connecté</string>
+    <string name="hist_fail">échec</string>
     <string name="signal_format">%d dBm · %s</string>
     <string name="band_24">2,4 GHz</string>
     <string name="band_5">5 GHz</string>

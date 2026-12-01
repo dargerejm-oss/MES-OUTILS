@@ -9,6 +9,13 @@ Application Android minimale qui liste les réseaux Wi-Fi **ouverts** (sans mot 
 - Doublons (même nom) fusionnés, tri par force du signal.
 - Affichage : nom, force du signal (dBm), bande (2,4 / 5 / 6 GHz).
 - Tap sur un réseau : demande de connexion via le système Android.
+- Favoris : touche ☆ sur un réseau pour le garder en favori (sauvegardé sur le téléphone).
+- Historique : chaque tentative de connexion (réussie ou échouée), les 50 dernières.
+- Onglets : Scanner / Favoris / Historique.
+
+## Tests
+
+`./gradlew testDebugUnitTest` (logique favoris/historique, sans téléphone).
 
 ## Limites à connaître
 
