@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#00796B</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#D7F1EC</color>
+    <color name="on_primary_container">#00332C</color>
+    <color name="background">#F3F6F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#1B2421</color>
+    <color name="muted">#5E6D69</color>
+    <color name="star_on">#F9A825</color>
+    <color name="star_off">#B0BCB9</color>
+    <color name="white">#FFFFFF</color>
+</resources>

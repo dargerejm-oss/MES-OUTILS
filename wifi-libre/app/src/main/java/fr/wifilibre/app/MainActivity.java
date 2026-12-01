@@ -1,7 +1,6 @@
 package fr.wifilibre.app;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -21,7 +20,10 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -33,7 +35,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public class MainActivity extends Activity implements WifiAdapter.Listener {
+public class MainActivity extends AppCompatActivity implements WifiAdapter.Listener {
 
     private static final int REQ_LOCATION = 1;
     private static final int CONNECT_TIMEOUT_MS = 30_000;
@@ -84,18 +86,27 @@ public class MainActivity extends Activity implements WifiAdapter.Listener {
         store = new WifiStore(preferencesStorage());
 
         txtStatus = findViewById(R.id.txtStatus);
-        Button btnScan = findViewById(R.id.btnScan);
-        Button btnFavorites = findViewById(R.id.btnFavorites);
-        Button btnHistory = findViewById(R.id.btnHistory);
+        MaterialButtonToggleGroup tabs = findViewById(R.id.toggleTabs);
         RecyclerView list = findViewById(R.id.listWifi);
+        ExtendedFloatingActionButton fab = findViewById(R.id.btnScanFab);
 
         adapter = new WifiAdapter(this);
         list.setLayoutManager(new LinearLayoutManager(this));
         list.setAdapter(adapter);
 
-        btnScan.setOnClickListener(this::onScanClicked);
-        btnFavorites.setOnClickListener(v -> showTab(TAB_FAVORITES));
-        btnHistory.setOnClickListener(v -> showTab(TAB_HISTORY));
+        tabs.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (!isChecked) {
+                return;
+            }
+            if (checkedId == R.id.btnFavorites) {
+                showTab(TAB_FAVORITES);
+            } else if (checkedId == R.id.btnHistory) {
+                showTab(TAB_HISTORY);
+            } else {
+                showTab(TAB_SCAN);
+            }
+        });
+        fab.setOnClickListener(this::onScanClicked);
 
         refresh();
     }
@@ -122,6 +133,7 @@ public class MainActivity extends Activity implements WifiAdapter.Listener {
 
     private void onScanClicked(View v) {
         tab = TAB_SCAN;
+        ((MaterialButtonToggleGroup) findViewById(R.id.toggleTabs)).check(R.id.btnScan);
         if (!hasLocationPermission()) {
             requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQ_LOCATION);
             return;

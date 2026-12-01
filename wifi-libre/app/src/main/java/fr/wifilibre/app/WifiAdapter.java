@@ -6,6 +6,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -59,6 +60,8 @@ public class WifiAdapter extends RecyclerView.Adapter<WifiAdapter.Holder> {
         holder.ssid.setText(row.ssid);
         holder.details.setText(row.details);
         holder.star.setText(row.favorite ? "★" : "☆");
+        holder.star.setTextColor(ContextCompat.getColor(holder.itemView.getContext(),
+                row.favorite ? R.color.star_on : R.color.star_off));
         holder.itemView.setOnClickListener(v -> listener.onRowClick(row));
         holder.star.setOnClickListener(v -> listener.onStarClick(row));
     }
