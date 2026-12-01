@@ -35,6 +35,9 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="14sp"
                 android:text="@string/tab_scan" />
 
             <com.google.android.material.button.MaterialButton
@@ -42,6 +45,9 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="14sp"
                 android:text="@string/tab_favorites" />
 
             <com.google.android.material.button.MaterialButton
@@ -49,6 +55,9 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:textSize="14sp"
                 android:text="@string/tab_history" />
 
         </com.google.android.material.button.MaterialButtonToggleGroup>

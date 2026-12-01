@@ -10,6 +10,7 @@
     <string name="status_wifi_off">Active le Wi-Fi pour scanner.</string>
     <string name="status_scanning">Recherche en cours…</string>
     <string name="status_throttled">Android limite les scans : affichage des derniers résultats.</string>
+    <string name="status_none">Aucun réseau ouvert trouvé.</string>
     <string name="status_found">%d réseau(x) ouvert(s) trouvé(s)</string>
     <string name="status_connecting">Connexion à %s…</string>
     <string name="status_connected">Connecté à %s (si un portail captif apparaît, ouvre le navigateur pour valider)</string>

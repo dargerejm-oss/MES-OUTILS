@@ -66,6 +66,7 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
     private int tab = TAB_SCAN;
     private List<Net> lastScan = new ArrayList<>();
     private boolean scanReceiverRegistered = false;
+    private boolean hasScanned = false;
     private ConnectivityManager.NetworkCallback connectCallback;
 
     private final BroadcastReceiver scanReceiver = new BroadcastReceiver() {
@@ -181,6 +182,7 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
             txtStatus.setText(R.string.status_permission);
             return;
         }
+        hasScanned = true;
         readScanResults();
         refresh();
         if (!started) {
@@ -224,9 +226,11 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
                 String details = getString(R.string.signal_format, n.level, bandLabel(n.frequency));
                 rows.add(new WifiAdapter.Row(n.ssid, details, store.isFavorite(n.ssid)));
             }
-            txtStatus.setText(lastScan.isEmpty()
-                    ? getString(R.string.status_idle)
-                    : getString(R.string.status_found, lastScan.size()));
+            if (lastScan.isEmpty()) {
+                txtStatus.setText(hasScanned ? getString(R.string.status_none) : getString(R.string.status_idle));
+            } else {
+                txtStatus.setText(getString(R.string.status_found, lastScan.size()));
+            }
 
         } else if (tab == TAB_FAVORITES) {
             List<String> favorites = store.getFavorites();
