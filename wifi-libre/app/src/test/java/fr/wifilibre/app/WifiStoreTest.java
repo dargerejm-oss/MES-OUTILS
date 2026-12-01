@@ -6,6 +6,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -109,5 +111,43 @@ public class WifiStoreTest {
         List<WifiStore.Entry> history = new WifiStore(storage).getHistory();
         assertEquals(1, history.size());
         assertEquals("ok", history.get(0).ssid);
+    }
+
+    @Test
+    public void sightingsKeepLatestPositionPerSsid() {
+        WifiStore store = new WifiStore(new MemStorage());
+        store.addSightings(Arrays.asList(
+                new WifiStore.Sighting("Gare", 48.1, 2.1, 100L, false),
+                new WifiStore.Sighting("Gare", 48.2, 2.2, 300L, false),
+                new WifiStore.Sighting("Cafe", 48.3, 2.3, 200L, true)));
+
+        Map<String, WifiStore.Sighting> latest = store.latestPerSsid();
+        assertEquals(2, latest.size());
+        assertEquals(48.2, latest.get("Gare").lat, 1e-9);
+        assertTrue(latest.get("Cafe").secured);
+    }
+
+    @Test
+    public void sightingsSurviveReloadWithCoordinates() {
+        MemStorage storage = new MemStorage();
+        new WifiStore(storage).addSightings(Collections.singletonList(
+                new WifiStore.Sighting("Mairie | annexe", 48.8566, 2.3522, 42L, true)));
+
+        List<WifiStore.Sighting> sightings = new WifiStore(storage).getSightings();
+        assertEquals(1, sightings.size());
+        assertEquals("Mairie | annexe", sightings.get(0).ssid);
+        assertEquals(48.8566, sightings.get(0).lat, 1e-9);
+        assertEquals(2.3522, sightings.get(0).lon, 1e-9);
+        assertTrue(sightings.get(0).secured);
+    }
+
+    @Test
+    public void sightingsAreCapped() {
+        WifiStore store = new WifiStore(new MemStorage());
+        for (int i = 0; i < WifiStore.MAX_SIGHTINGS + 5; i++) {
+            store.addSightings(Collections.singletonList(
+                    new WifiStore.Sighting("n" + i, 0, 0, i, false)));
+        }
+        assertEquals(WifiStore.MAX_SIGHTINGS, store.getSightings().size());
     }
 }
