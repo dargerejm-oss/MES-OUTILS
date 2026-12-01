@@ -5,7 +5,7 @@
     <string name="tab_favorites">Favoris</string>
     <string name="tab_history">Historique</string>
     <string name="fab_scan">Rechercher</string>
-    <string name="status_idle">Appuie sur « Scanner » pour trouver les réseaux ouverts autour de toi.</string>
+    <string name="status_idle">Appuie sur « Rechercher » (ou sur Scanner) pour trouver les réseaux ouverts autour de toi.</string>
     <string name="status_permission">La permission de localisation est nécessaire pour lire les réseaux Wi-Fi.</string>
     <string name="status_wifi_off">Active le Wi-Fi pour scanner.</string>
     <string name="status_scanning">Recherche des réseaux Wi-Fi… (quelques secondes)</string>

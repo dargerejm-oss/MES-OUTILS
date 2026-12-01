@@ -116,6 +116,8 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
             }
         });
         fab.setOnClickListener(this::onScanClicked);
+        // L'onglet Scanner lance aussi la recherche (il est aussi le point d'entrée naturel).
+        findViewById(R.id.btnScan).setOnClickListener(this::onScanClicked);
 
         refresh();
     }
