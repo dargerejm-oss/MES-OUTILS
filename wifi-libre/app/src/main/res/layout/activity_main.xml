@@ -81,6 +81,14 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressScan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/listWifi"
             android:layout_width="match_parent"

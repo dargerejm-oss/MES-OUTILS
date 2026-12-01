@@ -11,10 +11,13 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
+import android.location.LocationManager;
 import android.net.wifi.ScanResult;
 import android.net.wifi.WifiManager;
 import android.net.wifi.WifiNetworkSpecifier;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -24,6 +27,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -67,13 +71,16 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
     private List<Net> lastScan = new ArrayList<>();
     private boolean scanReceiverRegistered = false;
     private boolean hasScanned = false;
+    private LinearProgressIndicator progress;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    /** Filet de sécurité : si Android ne renvoie jamais le résultat, on arrête l'attente. */
+    private final Runnable scanTimeout = () -> finishScan();
     private ConnectivityManager.NetworkCallback connectCallback;
 
     private final BroadcastReceiver scanReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            readScanResults();
-            refresh();
+            finishScan();
         }
     };
 
@@ -87,6 +94,7 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
         store = new WifiStore(preferencesStorage());
 
         txtStatus = findViewById(R.id.txtStatus);
+        progress = findViewById(R.id.progressScan);
         MaterialButtonToggleGroup tabs = findViewById(R.id.toggleTabs);
         RecyclerView list = findViewById(R.id.listWifi);
         ExtendedFloatingActionButton fab = findViewById(R.id.btnScanFab);
@@ -161,6 +169,10 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
     }
 
     private void startScan() {
+        if (!isLocationOn()) {
+            txtStatus.setText(R.string.status_location_off);
+            return;
+        }
         if (!wifiManager.isWifiEnabled()) {
             // Depuis Android 10, une app ne peut plus activer le Wi-Fi elle-même.
             txtStatus.setText(R.string.status_wifi_off);
@@ -174,21 +186,40 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
             scanReceiverRegistered = true;
         }
 
+        hasScanned = true;
+        progress.setVisibility(View.VISIBLE);
         txtStatus.setText(R.string.status_scanning);
+        handler.removeCallbacks(scanTimeout);
+        handler.postDelayed(scanTimeout, 12_000);
+
         boolean started;
         try {
             started = wifiManager.startScan();
         } catch (SecurityException e) {
+            handler.removeCallbacks(scanTimeout);
+            progress.setVisibility(View.GONE);
             txtStatus.setText(R.string.status_permission);
             return;
         }
-        hasScanned = true;
-        readScanResults();
-        refresh();
         if (!started) {
-            // Android limite le nombre de scans : on affiche les derniers résultats connus.
+            // Android limite les scans : on affiche les derniers résultats connus tout de suite.
+            handler.removeCallbacks(scanTimeout);
+            finishScan();
             txtStatus.setText(R.string.status_throttled);
         }
+    }
+
+    private boolean isLocationOn() {
+        LocationManager lm = getSystemService(LocationManager.class);
+        return lm != null && lm.isLocationEnabled();
+    }
+
+    /** Fin de recherche : cache la progression et affiche les résultats. */
+    private void finishScan() {
+        handler.removeCallbacks(scanTimeout);
+        progress.setVisibility(View.GONE);
+        readScanResults();
+        refresh();
     }
 
     /** Garde les réseaux ouverts, sans doublons, du plus fort au plus faible. */
@@ -338,6 +369,7 @@ public class MainActivity extends AppCompatActivity implements WifiAdapter.Liste
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacks(scanTimeout);
         if (scanReceiverRegistered) {
             unregisterReceiver(scanReceiver);
             scanReceiverRegistered = false;

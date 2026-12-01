@@ -8,7 +8,8 @@
     <string name="status_idle">Appuie sur « Scanner » pour trouver les réseaux ouverts autour de toi.</string>
     <string name="status_permission">La permission de localisation est nécessaire pour lire les réseaux Wi-Fi.</string>
     <string name="status_wifi_off">Active le Wi-Fi pour scanner.</string>
-    <string name="status_scanning">Recherche en cours…</string>
+    <string name="status_scanning">Recherche des réseaux Wi-Fi… (quelques secondes)</string>
+    <string name="status_location_off">Active la localisation (GPS) : Android en a besoin pour lister les Wi-Fi.</string>
     <string name="status_throttled">Android limite les scans : affichage des derniers résultats.</string>
     <string name="status_none">Aucun réseau ouvert trouvé.</string>
     <string name="status_found">%d réseau(x) ouvert(s) trouvé(s)</string>
